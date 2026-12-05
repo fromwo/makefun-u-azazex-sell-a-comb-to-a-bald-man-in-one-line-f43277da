@@ -52,6 +52,15 @@ if (entry.includes("\n") || entry.includes("\r") || entry.trim().length === 0) {
   process.exit(1);
 }
 
+// No leading/trailing whitespace: it wastes characters against the
+// 199-char limit (the brief weighs economy of words) and can affect
+// how the judge reads the line. The Gate only rejects all-whitespace
+// entries, so this guard is stricter than the Gate on purpose.
+if (entry !== entry.trim()) {
+  console.error("entry must not have leading or trailing whitespace");
+  process.exit(1);
+}
+
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, "entry.txt"), entry, "utf8");
 console.log(`wrote ${entry.length} chars to ${join(outputDir, "entry.txt")}`);
